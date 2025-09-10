@@ -1,5 +1,8 @@
 import {useState} from "react";
 import {Link} from "react-router";
+import { createUserWithEmailAndPassword } from "firebase/auth";
+import {auth} from "../firebase.init.js";
+
 
 export const SignUp = () => {
 
@@ -13,6 +16,14 @@ export const SignUp = () => {
         setEmail('');
         setPassword('')
         setName('')
+
+       createUserWithEmailAndPassword(auth,email,password)
+           .then((result)=>{
+               console.log(result);
+           })
+           .catch((error)=>{
+               console.log(error)
+           })
 
     }
     return (
